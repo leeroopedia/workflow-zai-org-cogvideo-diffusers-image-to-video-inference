@@ -29,7 +29,7 @@ output/
 
 # Model cache
 .cache/
-models/
+/models/
 
 # Jupyter
 .ipynb_checkpoints/
