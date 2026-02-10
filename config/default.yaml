@@ -1,0 +1,43 @@
+# Default configuration for CogVideoX Image-to-Video Inference
+#
+# Model settings
+model:
+  # HuggingFace model ID or local path
+  # Options: "THUDM/CogVideoX-5b-I2V", "THUDM/CogVideoX1.5-5b-I2V"
+  model_path: "THUDM/CogVideoX-5b-I2V"
+  dtype: "bfloat16"
+
+# Generation settings
+generation:
+  num_frames: 49
+  num_inference_steps: 50
+  guidance_scale: 6.0
+  num_videos_per_prompt: 1
+  use_dynamic_cfg: true
+  seed: 42
+  fps: 8
+
+# Resolution settings (per model variant)
+# CogVideoX-5B-I2V: height=480, width=720
+# CogVideoX1.5-5B-I2V: height=768, width=1360
+resolution:
+  height: null   # null = use model default
+  width: null    # null = use model default
+
+# Memory optimization
+memory:
+  # "sequential_cpu_offload" (lowest VRAM) or "model_cpu_offload" (faster, more VRAM) or "none"
+  cpu_offload_strategy: "sequential_cpu_offload"
+  enable_vae_slicing: true
+  enable_vae_tiling: true
+
+# Optional LoRA settings
+lora:
+  path: null
+  weight_name: "pytorch_lora_weights.safetensors"
+  adapter_name: "test_1"
+  lora_scale: 1.0
+
+# Output settings
+output:
+  path: "./output.mp4"
